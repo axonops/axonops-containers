@@ -85,7 +85,7 @@ that does not survive losing a node.
 | `axondb-timeseries` | 10.17.64.20 | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Metrics store (single-node Cassandra) | — |
 | `axondb-search` | 10.17.64.21 | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Log and event store (OpenSearch) | — |
 | `axon-server` | 10.17.64.22 | `axon-server:2.1.0` | Backend and agent endpoint | `1888` |
-| `axon-dash` | 10.17.64.23 | `axon-dash:2.0.39` | Web dashboard | `3000` |
+| `axon-dash` | 10.17.64.23 | `axon-dash:2.1.0` | Web dashboard | `3000` |
 | `axon-reporting` | shares `axon-dash`'s | `axon-reporting:1.0.3` | Reports v2 | — |
 
 ¹ Bound to `127.0.0.1` only — see [Remote JMX](#remote-jmx).

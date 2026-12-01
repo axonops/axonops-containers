@@ -91,7 +91,7 @@ keyspace `system_auth` qui ne survit pas à la perte d'un nœud.
 | `axondb-timeseries` | 10.17.64.20 | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Stockage des métriques (Cassandra mono-nœud) | — |
 | `axondb-search` | 10.17.64.21 | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Stockage des logs et événements (OpenSearch) | — |
 | `axon-server` | 10.17.64.22 | `axon-server:2.1.0` | Backend et point de connexion des agents | `1888` |
-| `axon-dash` | 10.17.64.23 | `axon-dash:2.0.39` | Tableau de bord web | `3000` |
+| `axon-dash` | 10.17.64.23 | `axon-dash:2.1.0` | Tableau de bord web | `3000` |
 | `axon-reporting` | celle d'`axon-dash` | `axon-reporting:1.0.3` | Reports v2 | — |
 
 ¹ Liés à `127.0.0.1` uniquement — voir [JMX distant](#jmx-distant).

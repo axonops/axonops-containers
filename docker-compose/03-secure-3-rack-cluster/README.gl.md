@@ -87,7 +87,7 @@ Cassandra vén cun superusuario por defecto de sobra coñecido e cun keyspace
 | `axondb-timeseries` | 10.17.64.20 | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Almacén de métricas (Cassandra dun só nodo) | — |
 | `axondb-search` | 10.17.64.21 | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Almacén de rexistros e eventos (OpenSearch) | — |
 | `axon-server` | 10.17.64.22 | `axon-server:2.1.0` | Backend e endpoint dos axentes | `1888` |
-| `axon-dash` | 10.17.64.23 | `axon-dash:2.0.39` | Panel web | `3000` |
+| `axon-dash` | 10.17.64.23 | `axon-dash:2.1.0` | Panel web | `3000` |
 | `axon-reporting` | a de `axon-dash` | `axon-reporting:1.0.3` | Reports v2 | — |
 
 ¹ Ligados unicamente a `127.0.0.1`: véxase [JMX remoto](#jmx-remoto).

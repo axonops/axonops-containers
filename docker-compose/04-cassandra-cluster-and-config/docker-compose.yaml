@@ -127,8 +127,8 @@ services:
     restart: unless-stopped
 
   axon-dash:
-    # Preferred (immutable): registry.axonops.com/axonops-public/axonops-docker/axon-dash@sha256:4cffd1d1e724a479c8ec489299972a43e0da0eef797e7aa27aa3acf6ae28423d
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.0.39
+    # Preferred (immutable): digest pending, axon-dash 2.1.0 is not published yet
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.1.0
     container_name: axon-dash
     hostname: axon-dash
     networks: [axonops]

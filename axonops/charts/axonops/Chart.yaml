@@ -57,7 +57,7 @@ dependencies:
 
   # 4. Dashboard UI
   - name: axon-dash
-    version: 0.1.14
+    version: 0.1.15
     repository: oci://ghcr.io/axonops/charts
     condition: axon-dash.enabled
     tags:

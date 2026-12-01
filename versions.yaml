@@ -110,13 +110,15 @@ components:
     repository: axonops-public/axonops-docker/axon-dash
     tag_pattern: "{version}"
     current:
-      tag: "2.0.39"
-      digest: "sha256:4cffd1d1e724a479c8ec489299972a43e0da0eef797e7aa27aa3acf6ae28423d"
+      tag: "2.1.0"
+      digest: null
     previous:
+      - "2.0.40"
+      - "2.0.39"
       - "2.0.38"
       - "2.0.37"
       - "2.0.36"
-    notes: "Built and published outside this repository; consumed by the compose stack and the Helm charts."
+    notes: "Built and published outside this repository; consumed by the compose stack and the Helm charts. 2.1.0 is not published yet; its digest is added with the release."
   - name: axon-reporting
     kind: image
     description: AxonOps Reports v2 rendering service, runs beside axon-dash
