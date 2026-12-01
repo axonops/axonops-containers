@@ -32,9 +32,9 @@ A cold start takes 2–3 minutes: the two data stores initialise first, then
 | Service | Image | Purpose | Published port |
 |---------|-------|---------|----------------|
 | `axondb-timeseries` | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Metrics store (Cassandra) | — |
-| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.0` | Log and event store (OpenSearch) | — |
-| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39` | Backend and agent endpoint | `1888` |
-| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.0.39` | Web dashboard | `3000` |
+| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Log and event store (OpenSearch) | — |
+| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0` | Backend and agent endpoint | `1888` |
+| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.1.0` | Web dashboard | `3000` |
 | `axon-reporting` | `registry.axonops.com/axonops-public/axonops-docker/axon-reporting:1.0.3` | Reports v2, see [below](#reports-v2) | — |
 
 Current tags and digests for every image: [VERSIONS.md](../../VERSIONS.md).

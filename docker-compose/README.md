@@ -103,7 +103,7 @@ a newer dash against an older server is the combination to avoid.
 ```yaml
   axon-server:
     # Preferred (immutable): registry.axonops.com/…/axon-server@sha256:b7c41009…
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0
 ```
 
 Change the tag and the digest comment together — a stale comment beside a new
