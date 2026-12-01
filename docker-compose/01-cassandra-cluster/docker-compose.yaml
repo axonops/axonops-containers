@@ -56,8 +56,8 @@ services:
     restart: unless-stopped
 
   axondb-search:
-    # Preferred (immutable): ghcr.io/axonops/axondb-search@sha256:a7f2d508a54b3f0d890e70bf0bec1710345ea34696aa0a2bc66c66a0d075f565
-    image: ghcr.io/axonops/axondb-search:3.10.0-1.7.0
+    # Preferred (immutable): ghcr.io/axonops/axondb-search@sha256:1c420047483454ff9fcafe12c1f7143c30a19ba16466a6dfc3a2b8f0f2235094
+    image: ghcr.io/axonops/axondb-search:3.10.0-1.7.1
     container_name: axondb-search
     hostname: axondb-search
     networks: [axonops]
@@ -89,8 +89,8 @@ services:
     restart: unless-stopped
 
   axon-server:
-    # Preferred (immutable): registry.axonops.com/axonops-public/axonops-docker/axon-server@sha256:b7c41009929155942c34df77b262812fe1c39a32cdf7e132ef3437654a4bc4c1
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39
+    # Preferred (immutable): registry.axonops.com/axonops-public/axonops-docker/axon-server@sha256:13f99c319964e5072f2f55d744b292480fb60d282b03cbe7ffc6fcbaf1623087
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0
     container_name: axon-server
     hostname: axon-server
     networks: [axonops]

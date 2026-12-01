@@ -108,7 +108,7 @@ que evitar.
 ```yaml
   axon-server:
     # Preferred (immutable): registry.axonops.com/…/axon-server@sha256:b7c41009…
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0
 ```
 
 Cambie la etiqueta y el comentario del digest a la vez —un comentario obsoleto

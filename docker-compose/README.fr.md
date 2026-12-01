@@ -113,7 +113,7 @@ combinaison à éviter.
 ```yaml
   axon-server:
     # Preferred (immutable): registry.axonops.com/…/axon-server@sha256:b7c41009…
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0
 ```
 
 Changez le tag et le commentaire de digest ensemble — un commentaire périmé à

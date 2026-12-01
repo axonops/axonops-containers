@@ -54,20 +54,23 @@ components:
   - name: axondb-search
     kind: image
     description: AxonOps log and search store, OpenSearch based
-    git_tag: axondb-search-1.6.1
+    git_tag: axondb-search-1.7.1
     registry: ghcr.io
     repository: axonops/axondb-search
     tag_pattern: "{opensearch_version}-{container_version}"
     current:
-      tag: "3.7.0-1.6.1"
-      digest: "sha256:a7f2d508a54b3f0d890e70bf0bec1710345ea34696aa0a2bc66c66a0d075f565"
+      tag: "3.10.0-1.7.1"
+      digest: "sha256:1c420047483454ff9fcafe12c1f7143c30a19ba16466a6dfc3a2b8f0f2235094"
     previous:
+      - "3.7.0-1.6.3"
+      - "3.7.0-1.6.2"
+      - "3.7.0-1.6.1"
       - "3.7.0-1.6.0"
       - "3.3.2-1.5.0"
       - "3.3.2-1.4.0"
       - "3.3.2-1.3.0"
       - "3.3.2-1.2.0"
-    notes: "Dockerfiles exist for OpenSearch 3.3.2 and 3.7.0; 1.6.1 was built for 3.7.0 only. 1.6.1 fixes three entrypoint bugs in how opensearch.yml is written: OPENSEARCH_DISCOVERY_TYPE is now applied, path.repo and plugins.security.disabled replace their key instead of appending to it, and the plugins.security.ssl.http delete no longer uses sed -i."
+    notes: "Dockerfiles exist for OpenSearch 3.3.2, 3.7.0, 3.8.0, 3.9.0 and 3.10.0; 1.7.1 is published for 3.10.0 only, and 3.10.0-1.7.0 is not published. 1.6.1 fixes three entrypoint bugs in how opensearch.yml is written: OPENSEARCH_DISCOVERY_TYPE is now applied, path.repo and plugins.security.disabled replace their key instead of appending to it, and the plugins.security.ssl.http delete no longer uses sed -i."
   - name: axondb-search-backups
     kind: image
     description: Snapshot and restore sidecar for axondb-search
@@ -89,9 +92,11 @@ components:
     repository: axonops-public/axonops-docker/axon-server
     tag_pattern: "{version}"
     current:
-      tag: "2.0.39"
-      digest: "sha256:b7c41009929155942c34df77b262812fe1c39a32cdf7e132ef3437654a4bc4c1"
+      tag: "2.1.0"
+      digest: "sha256:13f99c319964e5072f2f55d744b292480fb60d282b03cbe7ffc6fcbaf1623087"
     previous:
+      - "2.0.40"
+      - "2.0.39"
       - "2.0.38"
       - "2.0.37"
       - "2.0.36"
