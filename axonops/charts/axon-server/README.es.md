@@ -2,7 +2,7 @@
 
 [English](README.md) | [Français](README.fr.md) | **Español** | [Galego](README.gl.md)
 
-![Versión: 2.1.17](https://img.shields.io/badge/Version-2.1.17-informational?style=flat-square) ![Tipo: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.39](https://img.shields.io/badge/AppVersion-2.0.39-informational?style=flat-square)
+![Versión: 2.1.22](https://img.shields.io/badge/Version-2.1.22-informational?style=flat-square) ![Tipo: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.1.0](https://img.shields.io/badge/AppVersion-2.1.0-informational?style=flat-square)
 
 Un chart de Helm para desplegar el servidor de AxonOps, la plataforma de
 observabilidad unificada para Apache Cassandra. El servidor de AxonOps es el

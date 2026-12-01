@@ -683,7 +683,7 @@ cosign tree ghcr.io/<ruta-imaxe>:<etiqueta>
 | Cassandra (standalone) | `axonops/cassandra/cassandra` | `5.0.8-2.0.31-1.1.0` |
 | Strimzi Kafka | `axonops/strimzi/kafka` | `1.1.0-4.3.0-2.0.20-0.1.26` |
 | AxonOps axondb-timeseries | `axonops/axondb-timeseries` | `5.0.8-1.4.0` |
-| AxonOps axondb-search | `axonops/axondb-search` | `3.7.0-1.6.1` |
+| AxonOps axondb-search | `axonops/axondb-search` | `3.10.0-1.7.1` |
 | Schema Registry | `axonops/axonops-schema-registry` | `0.2.1` |
 
 Todas as imaxes de produción están asinadas criptograficamente. A verificación da

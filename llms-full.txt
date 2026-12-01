@@ -677,7 +677,7 @@ cosign tree ghcr.io/<image-path>:<tag>
 | Cassandra (standalone) | `axonops/cassandra/cassandra` | `5.0.8-2.0.31-1.1.0` |
 | Strimzi Kafka | `axonops/strimzi/kafka` | `1.1.0-4.3.0-2.0.20-0.1.26` |
 | AxonOps axondb-timeseries | `axonops/axondb-timeseries` | `5.0.8-1.4.0` |
-| AxonOps axondb-search | `axonops/axondb-search` | `3.7.0-1.6.1` |
+| AxonOps axondb-search | `axonops/axondb-search` | `3.10.0-1.7.1` |
 | Schema Registry | `axonops/axonops-schema-registry` | `0.2.1` |
 
 All production images are cryptographically signed. Signature verification proves the image was built by official workflows and has not been tampered with. See [Gold Standard Security Deployment](#gold-standard-security-deployment) for more details.
@@ -12051,7 +12051,7 @@ Copyright AxonOps. All rights reserved.
 
 **English** | [Français](README.fr.md) | [Español](README.es.md) | [Galego](README.gl.md)
 
-![Version: 2.1.17](https://img.shields.io/badge/Version-2.1.17-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.39](https://img.shields.io/badge/AppVersion-2.0.39-informational?style=flat-square)
+![Version: 2.1.22](https://img.shields.io/badge/Version-2.1.22-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.1.0](https://img.shields.io/badge/AppVersion-2.1.0-informational?style=flat-square)
 
 A Helm chart for deploying the AxonOps Server - the unified observability platform for Apache Cassandra. The AxonOps Server is the central component that collects metrics and logs from Cassandra clusters, stores them in the timeseries and search databases, and provides APIs for the AxonOps Dashboard.
 
@@ -13353,7 +13353,7 @@ For additional support:
 
 **English** | [Français](README.fr.md) | [Español](README.es.md) | [Galego](README.gl.md)
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: latest](https://img.shields.io/badge/AppVersion-latest-informational?style=flat-square)
+![Version: 0.1.15](https://img.shields.io/badge/Version-0.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.1.0](https://img.shields.io/badge/AppVersion-2.1.0-informational?style=flat-square)
 
 A Helm chart for deploying the AxonOps Dashboard - the web-based user interface for the AxonOps observability platform. The dashboard provides a rich UI for monitoring Apache Cassandra clusters, viewing metrics, configuring alerts, and managing backups.
 
@@ -15502,7 +15502,7 @@ Remember that hostPath is best suited for single-node deployments and testing sc
 
 **English** | [Français](README.fr.md) | [Español](README.es.md) | [Galego](README.gl.md)
 
-![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.10.0-1.7.0](https://img.shields.io/badge/AppVersion-3.10.0--1.7.0-informational?style=flat-square)
+![Version: 0.4.1](https://img.shields.io/badge/Version-0.4.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.10.0-1.7.1](https://img.shields.io/badge/AppVersion-3.10.0--1.7.1-informational?style=flat-square)
 
 A Helm chart for deploying the AxonOps Search DB on Kubernetes. This search database powers the AxonOps platform's indexing and search capabilities for logs, events, and operational data.
 
@@ -15527,7 +15527,7 @@ A Helm chart for deploying the AxonOps Search DB on Kubernetes. This search data
 - [Configuration](#configuration)
 - [Upgrading](#upgrading)
   - [Upgrading to chart 0.3.0 (OpenSearch 3.3.2 to 3.7.0)](#upgrading-to-chart-030-opensearch-332-to-370)
-  - [Upgrading to chart 0.4.0 (OpenSearch 3.7.0 to 3.10.0)](#upgrading-to-chart-040-opensearch-370-to-3100)
+  - [Upgrading to chart 0.4.1 (OpenSearch 3.7.0 to 3.10.0)](#upgrading-to-chart-041-opensearch-370-to-3100)
 - [Uninstalling](#uninstalling)
 - [Troubleshooting](#troubleshooting)
 
@@ -16499,9 +16499,11 @@ image:
   tag: "3.3.2-1.5.0"
 ```
 
-### Upgrading to chart 0.4.0 (OpenSearch 3.7.0 to 3.10.0)
+### Upgrading to chart 0.4.1 (OpenSearch 3.7.0 to 3.10.0)
 
-Chart 0.4.0 moves `appVersion` from `3.7.0-1.6.1` to `3.10.0-1.7.0`. Because `image.tag` is empty by default, the chart takes its image tag from `appVersion`, so a `helm upgrade` to 0.4.0 moves OpenSearch across three minor versions in one step. This is not reversible by rolling the chart back: once a node has started on 3.10.0 it has upgraded its on-disk Lucene index, and 3.7.0 will not read it.
+Chart 0.4.1 moves `appVersion` from `3.7.0-1.6.1` to `3.10.0-1.7.1`. Because `image.tag` is empty by default, the chart takes its image tag from `appVersion`, so a `helm upgrade` to 0.4.1 moves OpenSearch across three minor versions in one step. This is not reversible by rolling the chart back: once a node has started on 3.10.0 it has upgraded its on-disk Lucene index, and 3.7.0 will not read it.
+
+Do not use chart 0.4.0. It references image `3.10.0-1.7.0`, which is not published, so its pods cannot start.
 
 Take and verify a snapshot, and confirm the cluster is green, as described in [Upgrading to chart 0.3.0](#upgrading-to-chart-030-opensearch-332-to-370) before you start. To stay on OpenSearch 3.7.0 while still picking up the chart's template changes, pin the old image explicitly:
 
@@ -17031,7 +17033,7 @@ a newer dash against an older server is the combination to avoid.
 ```yaml
   axon-server:
     # Preferred (immutable): registry.axonops.com/…/axon-server@sha256:b7c41009…
-    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39
+    image: registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0
 ```
 
 Change the tag and the digest comment together — a stale comment beside a new
@@ -17225,9 +17227,9 @@ A cold start takes 2–3 minutes: the two data stores initialise first, then
 | Service | Image | Purpose | Published port |
 |---------|-------|---------|----------------|
 | `axondb-timeseries` | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Metrics store (Cassandra) | — |
-| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.0` | Log and event store (OpenSearch) | — |
-| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39` | Backend and agent endpoint | `1888` |
-| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.0.39` | Web dashboard | `3000` |
+| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Log and event store (OpenSearch) | — |
+| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0` | Backend and agent endpoint | `1888` |
+| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.1.0` | Web dashboard | `3000` |
 | `axon-reporting` | `registry.axonops.com/axonops-public/axonops-docker/axon-reporting:1.0.3` | Reports v2, see [below](#reports-v2) | — |
 
 Current tags and digests for every image: [VERSIONS.md](../../VERSIONS.md).
@@ -17490,9 +17492,9 @@ the Cassandra nodes bootstrap one at a time.
 | Service | Image | Purpose | Published port |
 |---------|-------|---------|----------------|
 | `axondb-timeseries` | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Metrics store (Cassandra) | — |
-| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.0` | Log and event store (OpenSearch) | — |
-| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.0.39` | AxonOps backend and agent endpoint | `1888` |
-| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.0.39` | Web dashboard | `3000` |
+| `axondb-search` | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Log and event store (OpenSearch) | — |
+| `axon-server` | `registry.axonops.com/axonops-public/axonops-docker/axon-server:2.1.0` | AxonOps backend and agent endpoint | `1888` |
+| `axon-dash` | `registry.axonops.com/axonops-public/axonops-docker/axon-dash:2.1.0` | Web dashboard | `3000` |
 | `axon-reporting` | `registry.axonops.com/axonops-public/axonops-docker/axon-reporting:1.0.3` | Reports v2, see [below](#reports-v2) | — |
 | `cassandra-0` | `ghcr.io/axonops/cassandra/cassandra:5.0.9-2.0.33-1.2.3` | Monitored cluster, seed node | `9042` |
 | `cassandra-1` | `ghcr.io/axonops/cassandra/cassandra:5.0.9-2.0.33-1.2.3` | Monitored cluster, rack1 | — |
@@ -18025,9 +18027,9 @@ that does not survive losing a node.
 | `cassandra02` | 10.17.64.6 | same | Cluster node, rack2 | `9242` CQL, `7299` JMX¹ |
 | `cassandra03` | 10.17.64.7 | same | Cluster node, rack3 | `9342` CQL, `7399` JMX¹ |
 | `axondb-timeseries` | 10.17.64.20 | `ghcr.io/axonops/axondb-timeseries:5.0.8-1.4.0` | Metrics store (single-node Cassandra) | — |
-| `axondb-search` | 10.17.64.21 | `ghcr.io/axonops/axondb-search:3.10.0-1.7.0` | Log and event store (OpenSearch) | — |
-| `axon-server` | 10.17.64.22 | `axon-server:2.0.39` | Backend and agent endpoint | `1888` |
-| `axon-dash` | 10.17.64.23 | `axon-dash:2.0.39` | Web dashboard | `3000` |
+| `axondb-search` | 10.17.64.21 | `ghcr.io/axonops/axondb-search:3.10.0-1.7.1` | Log and event store (OpenSearch) | — |
+| `axon-server` | 10.17.64.22 | `axon-server:2.1.0` | Backend and agent endpoint | `1888` |
+| `axon-dash` | 10.17.64.23 | `axon-dash:2.1.0` | Web dashboard | `3000` |
 | `axon-reporting` | shares `axon-dash`'s | `axon-reporting:1.0.3` | Reports v2 | — |
 
 ¹ Bound to `127.0.0.1` only — see [Remote JMX](#remote-jmx).
