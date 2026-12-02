@@ -29,7 +29,7 @@ jobs:
       charts: ${{ steps.set-charts.outputs.charts }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Detect Helm charts
         id: set-charts
@@ -48,7 +48,7 @@ jobs:
         chart: ${{ fromJson(needs.detect-charts.outputs.charts) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Lint ${{ matrix.chart }}
         uses: ./.github/actions/helm-lint
@@ -65,7 +65,7 @@ jobs:
         chart: ${{ fromJson(needs.detect-charts.outputs.charts) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check for CI values files
         id: check-ci

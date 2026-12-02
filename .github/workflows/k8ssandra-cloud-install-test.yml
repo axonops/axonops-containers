@@ -50,7 +50,7 @@ jobs:
       packages: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Taken from versions.yaml rather than pinned here: this test pinned
       # 5.0.7 while the publish workflows had moved to 5.0.8, so it exercised a

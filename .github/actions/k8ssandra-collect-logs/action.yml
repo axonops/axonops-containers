@@ -33,7 +33,7 @@ runs:
         ls -lh /tmp/cassandra-logs
 
     - name: Upload logs as artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: cassandra-logs-${{ inputs.cassandra_version }}
         path: /tmp/cassandra-logs/
