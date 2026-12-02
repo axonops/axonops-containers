@@ -46,13 +46,13 @@ jobs:
         opensearch_version: ['3.3.2', '3.7.0', '3.8.0', '3.9.0', '3.10.0']
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up QEMU for multi-arch builds
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Extract OpenSearch version from Dockerfile
         id: version
@@ -63,7 +63,7 @@ jobs:
 
       - name: Build image for testing
         id: build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./axonops/axondb-search/opensearch/${{ matrix.opensearch_version }}
           file: ./axonops/axondb-search/opensearch/${{ matrix.opensearch_version }}/Dockerfile

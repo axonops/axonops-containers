@@ -29,7 +29,7 @@ jobs:
           sleep $DELAY
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Defaulted from versions.yaml rather than written into the input, where a
       # stale default silently tests the wrong version.
@@ -45,7 +45,7 @@ jobs:
         run: echo "date=$(date +%Y-%m-%d)" >> $GITHUB_OUTPUT
 
       - name: Setup Helm cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/helm
           key: helm-${{ runner.os }}-${{ steps.cache_date.outputs.date }}
