@@ -42,7 +42,7 @@ jobs:
       others: ${{ steps.others.outputs.others }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate build matrix against available k8ssandra base images
         run: ./scripts/build-matrix.sh check --k8ssandra-versions '${{ vars.K8SSANDRA_VERSIONS }}'
@@ -68,7 +68,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Run entrypoint stop test
         run: ./k8ssandra/tests/entrypoint-stop.test.sh
@@ -87,10 +87,10 @@ jobs:
         cassandra_version: ${{ inputs.cassandra_version && fromJSON(format('["{0}"]', inputs.cassandra_version)) || fromJSON(format('["{0}"]', needs.k8ssandra-versions.outputs.newest)) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Extract base version
         id: version
@@ -125,7 +125,7 @@ jobs:
 
       - name: Build image for testing
         id: build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./k8ssandra/${{ steps.version.outputs.base_version }}
           file: ./k8ssandra/${{ steps.version.outputs.base_version }}/Dockerfile
@@ -218,7 +218,7 @@ jobs:
           trivyignores: 'k8ssandra/.trivyignore'
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: 'trivy-results.sarif'
 
@@ -249,10 +249,10 @@ jobs:
         cassandra_version: ${{ fromJSON(needs.k8ssandra-versions.outputs.others) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Extract base version
         id: version
@@ -287,7 +287,7 @@ jobs:
 
       - name: Build image for testing
         id: build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./k8ssandra/${{ steps.version.outputs.base_version }}
           file: ./k8ssandra/${{ steps.version.outputs.base_version }}/Dockerfile
@@ -380,7 +380,7 @@ jobs:
           trivyignores: 'k8ssandra/.trivyignore'
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: 'trivy-results.sarif'
 

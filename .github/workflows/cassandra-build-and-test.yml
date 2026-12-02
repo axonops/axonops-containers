@@ -29,7 +29,7 @@ jobs:
       newest: ${{ steps.newest.outputs.result }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate build matrix against available k8ssandra base images
         run: ./scripts/build-matrix.sh check --k8ssandra-versions '${{ vars.K8SSANDRA_VERSIONS }}'
@@ -51,10 +51,10 @@ jobs:
         cassandra_version: ${{ inputs.cassandra_version && fromJSON(format('["{0}"]', inputs.cassandra_version)) || fromJSON(format('["{0}"]', needs.cassandra-versions.outputs.newest)) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Parse k8ssandra base digest
         id: k8ssandra
@@ -77,7 +77,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build image for testing
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./k8ssandra/${{ steps.k8ssandra.outputs.base_version }}
           file: ./k8ssandra/${{ steps.k8ssandra.outputs.base_version }}/Dockerfile

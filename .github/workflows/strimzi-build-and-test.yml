@@ -103,10 +103,10 @@ jobs:
             axon_version: ${{ inputs.axon_version || '2.0.36' }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Set build metadata
         id: meta
@@ -149,7 +149,7 @@ jobs:
 
       - name: Build image for testing
         id: build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./strimzi
           file: ./strimzi/Dockerfile
@@ -196,7 +196,7 @@ jobs:
           trivyignores: 'strimzi/.trivyignore'
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: 'trivy-results.sarif'
 

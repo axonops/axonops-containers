@@ -54,13 +54,13 @@ jobs:
         # Testing only on amd64 for speed and simplicity
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up QEMU for multi-arch builds
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Extract Cassandra version from Dockerfile
         id: version
@@ -72,7 +72,7 @@ jobs:
 
       - name: Build image for testing
         id: build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./axonops/axondb-timeseries/${{ matrix.cassandra_version }}
           file: ./axonops/axondb-timeseries/${{ matrix.cassandra_version }}/Dockerfile
@@ -160,7 +160,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: 'trivy-results.sarif'
 
@@ -173,7 +173,7 @@ jobs:
 
       - name: Upload logs as artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: axondb-logs-${{ matrix.cassandra_version }}
           path: /tmp/axondb-logs/
@@ -224,13 +224,13 @@ jobs:
         cassandra_version: ['5.0.6', '5.0.7', '5.0.8', '5.0.9']
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Build image for env var testing
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: ./axonops/axondb-timeseries/${{ matrix.cassandra_version }}
           file: ./axonops/axondb-timeseries/${{ matrix.cassandra_version }}/Dockerfile
