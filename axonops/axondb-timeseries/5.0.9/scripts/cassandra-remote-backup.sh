@@ -189,7 +189,7 @@ main() {
     log_info "Hostname: $HOSTNAME"
     log_info "Timestamp: $TIMESTAMP"
     log_info "Source Directory: $BACKUP_SOURCE_DIR"
-    log_info "Remote: ${RCLONE_REMOTE_NAME}:${RCLONE_REMOTE_PATH}"
+    log_info "Remote: ${RCLONE_REMOTE_NAME}:${RCLONE_REMOTE_PATH:-}"
 
     # Check requirements
     check_requirements
@@ -223,6 +223,9 @@ fi
 
 # Handle script termination
 trap 'log_error "Script interrupted"; exit 130' INT TERM
+
+# Fail fast on missing configuration instead of after the initial delay
+check_requirements
 
 # Wait before starting the first backup
 log_info "Waiting ${BACKUP_INITIAL_DELAY_SECONDS} seconds before starting the first backup..."
