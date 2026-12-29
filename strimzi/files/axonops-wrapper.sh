@@ -2,7 +2,7 @@
 
 echo "Starting axonops services"
 
-AGENT_ARGS="${AXONOPS_AGENT_ARGS:-''}"
+AGENT_ARGS="${AXONOPS_AGENT_ARGS:-}"
 
 # Find the agent jar
 KAFKA_AGENT_JAR=$(ls -1 /usr/share/axonops/axon-kafka*-agent.jar 2>/dev/null)
@@ -48,7 +48,9 @@ fi
 
 # strimzi logs controller logs as server.log while axonops expects it to be controller.log
 if [ "$KAFKA_NODE_TYPE" = "kraft-controller" ]; then
-    ln -s /var/log/kafka/server.log /var/log/kafka/controller.log
+    # -f: replaces the link left by a previous start when /var/log/kafka
+    # persists. A failed ln stops Kafka: kafka_run.sh runs under set -e
+    ln -sf /var/log/kafka/server.log /var/log/kafka/controller.log
 fi
 
 # Supervise axon-agent: restart forever on exit, with crash-loop backoff (issue #154).

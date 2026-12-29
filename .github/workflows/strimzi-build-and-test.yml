@@ -173,6 +173,9 @@ jobs:
           docker history axonops-strimzi:test
           docker inspect axonops-strimzi:test
 
+      - name: Test the AxonOps wrapper
+        run: ./strimzi/tests/axonops-wrapper.test.sh axonops-strimzi:test
+
       - name: Run Trivy container security scan
         continue-on-error: true
         uses: aquasecurity/trivy-action@0.35.0
