@@ -83,6 +83,9 @@ Las etiquetas de imagen de AxonOps siguen el formato `<strimzi>-<kafka>` (flotan
 <!-- strimzi-compat-table:start -->
 | Operador Strimzi | Versiones de Kafka | Etiquetas flotantes |
 | --- | --- | --- |
+| 1.4.0 | 4.3.0, 4.3.1, 4.3.2 | `1.4.0-4.3.0`, `1.4.0-4.3.1`, `1.4.0-4.3.2`, `1.4.0-latest` |
+| 1.3.1 | 4.2.0, 4.2.1, 4.2.2, 4.3.0, 4.3.1, 4.3.2 | `1.3.1-4.2.0`, `1.3.1-4.2.1`, `1.3.1-4.2.2`, `1.3.1-4.3.0`, `1.3.1-4.3.1`, `1.3.1-4.3.2`, `1.3.1-latest` |
+| 1.3.0 | 4.2.0, 4.2.1, 4.2.2, 4.3.0, 4.3.1 | `1.3.0-4.2.0`, `1.3.0-4.2.1`, `1.3.0-4.2.2`, `1.3.0-4.3.0`, `1.3.0-4.3.1`, `1.3.0-latest` |
 | 1.2.0 | 4.2.0, 4.2.1, 4.3.0, 4.3.1 | `1.2.0-4.2.0`, `1.2.0-4.2.1`, `1.2.0-4.3.0`, `1.2.0-4.3.1`, `1.2.0-latest` |
 | 1.1.0 | 4.2.0, 4.2.1, 4.3.0 | `1.1.0-4.2.0`, `1.1.0-4.2.1`, `1.1.0-4.3.0`, `1.1.0-latest` |
 | 1.0.1 | 4.1.0, 4.1.1, 4.1.2, 4.2.0 | `1.0.1-4.1.0`, `1.0.1-4.1.1`, `1.0.1-4.1.2`, `1.0.1-4.2.0`, `1.0.1-latest` |
@@ -93,8 +96,8 @@ Las etiquetas de imagen de AxonOps siguen el formato `<strimzi>-<kafka>` (flotan
 | 0.49.1 | 4.0.0, 4.0.1, 4.1.0, 4.1.1 | `0.49.1-4.0.0`, `0.49.1-4.0.1`, `0.49.1-4.1.0`, `0.49.1-4.1.1`, `0.49.1-latest` |
 | 0.49.0 | 4.0.0, 4.0.1, 4.1.0, 4.1.1 | `0.49.0-4.0.0`, `0.49.0-4.0.1`, `0.49.0-4.1.0`, `0.49.0-4.1.1`, `0.49.0-latest` |
 | 0.48.0 | 4.0.0, 4.1.0 | `0.48.0-4.0.0`, `0.48.0-4.1.0`, `0.48.0-latest` |
-| 0.47.0 | 3.9.0, 3.9.1 | `0.47.0-3.9.0`, `0.47.0-3.9.1`, `0.47.0-latest` |
-| 0.46.1 | 3.9.0 | `0.46.1-3.9.0`, `0.46.1-latest` |
+| 0.47.0 | 3.9.0, 3.9.1, 4.0.0 | `0.47.0-3.9.0`, `0.47.0-3.9.1`, `0.47.0-4.0.0`, `0.47.0-latest` |
+| 0.46.1 | 3.9.0, 4.0.0 | `0.46.1-3.9.0`, `0.46.1-4.0.0`, `0.46.1-latest` |
 <!-- strimzi-compat-table:end -->
 
 La tabla se genera a partir de la matriz de build con `scripts/strimzi-compat-table.sh`. Los ejemplos usan la API `kafka.strimzi.io/v1`, disponible desde Strimzi 0.49. Consulte la [página de descargas de Strimzi](https://strimzi.io/downloads/) para las versiones de Kubernetes que admite cada operador.

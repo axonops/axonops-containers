@@ -1,6 +1,10 @@
-ARG STRIMZI_VERSION=1.2.0
-ARG KAFKA_VERSION=4.3.1
+ARG STRIMZI_VERSION=1.4.0
+ARG KAFKA_VERSION=4.3.2
 ARG STRIMZI_BASE_DIGEST=required
+# UBI 9 minimal: provides microdnf for bases that ship without it (Strimzi 1.4.0+)
+ARG UBI9_MINIMAL_DIGEST=sha256:1bc3c5c15720506a0cf48adfdf8b623dfe704377e007d7bbae8d14876392ca6a
+
+FROM registry.access.redhat.com/ubi9/ubi-minimal@${UBI9_MINIMAL_DIGEST} AS ubi
 
 FROM quay.io/strimzi/kafka@${STRIMZI_BASE_DIGEST}
 
@@ -19,17 +23,22 @@ ARG AXONOPS_REPO_FILE=axonops.repo.release
 
 USER root
 
-# Update all packages to latest versions (security patches, including the JDK)
-RUN microdnf update -y \
-    && microdnf clean all \
+# Update all packages to latest versions (security patches). This includes the JDK
+# up to Strimzi 1.3; from 1.4.0 the JDK is not an RPM and comes with the base image.
+RUN --mount=type=bind,from=ubi,source=/,target=/mnt/ubi \
+    --mount=type=bind,source=files/microdnf.sh,target=/mnt/microdnf.sh \
+    bash /mnt/microdnf.sh update -y \
+    && bash /mnt/microdnf.sh clean all \
     && rm -rf /var/cache/yum /var/cache/dnf
 
 # Add AxonOps repo
 COPY files/${AXONOPS_REPO_FILE} /etc/yum.repos.d/axonops-yum.repo
-RUN microdnf --setopt=install_weak_deps=0 --setopt=tsflags=nodocs install -y \
+RUN --mount=type=bind,from=ubi,source=/,target=/mnt/ubi \
+    --mount=type=bind,source=files/microdnf.sh,target=/mnt/microdnf.sh \
+    bash /mnt/microdnf.sh --setopt=install_weak_deps=0 --setopt=tsflags=nodocs install -y \
         ${KAFKA_AGENT_PACKAGE} \
         ${AGENT_PACKAGE}-${AXON_AGENT_VERSION}-1 \
-    && microdnf clean all \
+    && bash /mnt/microdnf.sh clean all \
     && rm -f /etc/axonops/axon-agent.yml \
     && mv /var/lib/axonops /var/lib/axonops-template \
     && mkdir -p /var/lib/kafka/data-0/axonops && ln -sf /var/lib/kafka/data-0/axonops /var/lib/axonops \
