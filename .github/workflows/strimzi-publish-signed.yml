@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       operator_version:
-        description: 'Strimzi operator version to build (e.g., 1.2.0, 1.1.0, 1.0.1, etc.) - Leave empty to build all versions'
+        description: 'Strimzi operator version to build (e.g., 1.4.0, 1.3.1, 1.3.0, etc.) - Leave empty to build all versions'
         required: false
         type: string
         default: ''
@@ -43,6 +43,18 @@ env:
         "kafka_versions": ["4.2.0", "4.2.1", "4.3.0", "4.3.1"],
         "axon_agent_version": "2.0.36"
       },
+      "1.3.0": {
+        "kafka_versions": ["4.2.0", "4.2.1", "4.2.2", "4.3.0", "4.3.1"],
+        "axon_agent_version": "2.0.36"
+      },
+      "1.3.1": {
+        "kafka_versions": ["4.2.0", "4.2.1", "4.2.2", "4.3.0", "4.3.1", "4.3.2"],
+        "axon_agent_version": "2.0.36"
+      },
+      "1.4.0": {
+        "kafka_versions": ["4.3.0", "4.3.1", "4.3.2"],
+        "axon_agent_version": "2.0.36"
+      },
       "0.50.1": {
         "kafka_versions": ["4.0.0", "4.0.1", "4.1.0", "4.1.1"],
         "axon_agent_version": "2.0.36"
@@ -64,11 +76,11 @@ env:
         "axon_agent_version": "2.0.36"
       },
       "0.47.0": {
-        "kafka_versions": ["3.9.0", "3.9.1"],
+        "kafka_versions": ["3.9.0", "3.9.1", "4.0.0"],
         "axon_agent_version": "2.0.36"
       },
       "0.46.1": {
-        "kafka_versions": ["3.9.0"],
+        "kafka_versions": ["3.9.0", "4.0.0"],
         "axon_agent_version": "2.0.36"
       }
     }
@@ -78,8 +90,10 @@ env:
   STRIMZI_DIGESTS: |
     {
       "0.46.1+3.9.0": "sha256:f3837f8cb2a60e906e84486128c41c398424f4085df2348e9e0486bfc12089fd",
+      "0.46.1+4.0.0": "sha256:82273d873ce21a73f8f3118bf61627cb15734b43ea7ca92d43b290340b44e485",
       "0.47.0+3.9.0": "sha256:1bb6ad2cfdee6158e445af962cfb4b48da6cdaf3dc800c7f55a164c674b99823",
       "0.47.0+3.9.1": "sha256:7942736f66e3379e2b14623c78b4c24174ffb560ebf0134d9704568e94b6a250",
+      "0.47.0+4.0.0": "sha256:0854e32551f4e762125126b15a91ad8cbb7cb7af9b309b19db8e2fe07de01760",
       "0.48.0+4.0.0": "sha256:48db05ad2e9fa39eb388089e7e25654bcbf4da1ddc3a5635d675056c28bbcb96",
       "0.48.0+4.1.0": "sha256:34450afc1a3399a9026fc3c6ec90e9f6adfec9faf6520545b4d84e90cda34964",
       "0.49.0+4.0.0": "sha256:4597937c5addc051f3c623b18f7dab95c7ecb45a6a3a36bb53680838058b4498",
@@ -115,7 +129,21 @@ env:
       "1.2.0+4.2.0": "sha256:57a8fc7f50d37a62c7dc1afbf8300bb7b18b74c6979dd42992e9b8bf93b21d66",
       "1.2.0+4.2.1": "sha256:47ea0bd5cd416a92cbcfa248ae4b4b01a1e5d6b87aeafa67a691abdc29e20d0d",
       "1.2.0+4.3.0": "sha256:e90a1a74af4226f3ca4d1ebef3ab13bdb09754ae17ca4c1444f7fcbb0ca8ea9a",
-      "1.2.0+4.3.1": "sha256:fef34b5438e8556cc08c01f3e254e47346f061b53a4e38d4289853777e0ea7f1"
+      "1.2.0+4.3.1": "sha256:fef34b5438e8556cc08c01f3e254e47346f061b53a4e38d4289853777e0ea7f1",
+      "1.3.0+4.2.0": "sha256:1d67e7fdcb364e16b632d3a7642661bcfe08e140ca6311ed9b9d011793f6c6cb",
+      "1.3.0+4.2.1": "sha256:5b4ebbe9b4f00eb76622e14daddc10927e341fbc3692ea0af0cc07157fb13a57",
+      "1.3.0+4.2.2": "sha256:b9b9e37491ce17c1b2722b3668661de91430d9437acf18c5f5bafaef38138652",
+      "1.3.0+4.3.0": "sha256:941622ab991b155571631018294636f1f3450163719cc6052441b7d3a49ce0d4",
+      "1.3.0+4.3.1": "sha256:1f189b1f0f32684302d8b018b1d21b411e2469a9c465fbdc18fa3599cb5bbdad",
+      "1.3.1+4.2.0": "sha256:72bd7c7a4d87f8288bac897490e070cee33dd9aa60aa1d13eadb4a4d9871c26a",
+      "1.3.1+4.2.1": "sha256:713fa9968859d56bfdd4713bce1186c72886f67096d19992cd198d48463c8e95",
+      "1.3.1+4.2.2": "sha256:1f5da0837cb43ab52f1d50677e2368327e93851bd5f52e5130de69b96d1298fd",
+      "1.3.1+4.3.0": "sha256:345aea4878800c392725eb1949a462dab82175f08ddd729d61c9df472eb78e08",
+      "1.3.1+4.3.1": "sha256:a15f05b54941937d3bc6881985679d9f429f7af2025bcbcc045c069cf9a48905",
+      "1.3.1+4.3.2": "sha256:bc23e15a057a5e26e19b10eaa5be4d727b2483a1fe63f9645dcbeca4116d1013",
+      "1.4.0+4.3.0": "sha256:574917236cc55e47962777d3a1914b968e05601810f79b48f40ecfe2eac923a8",
+      "1.4.0+4.3.1": "sha256:93441c9f6fd03e989490b19f3b2e1857d2155f442e89939df961a9f0dad55490",
+      "1.4.0+4.3.2": "sha256:a6510260e8b84b20c240a6bf5c3f0c16649b1234623aa7b7b7d14a1e0b3f97c3"
     }
 
 jobs:

@@ -7,13 +7,13 @@ AGENT_ARGS="${AXONOPS_AGENT_ARGS:-''}"
 # Find the agent jar
 KAFKA_AGENT_JAR=$(ls -1 /usr/share/axonops/axon-kafka*-agent.jar 2>/dev/null)
 
-# Handle the config link and initial javaagent flag
+# Handle the config link and initial javaagent flag. The path is passed even when
+# there is no file: the agent then uses the environment variables. Without a path
+# it fails to start on Java 25 (Strimzi 1.4.0), and Kafka exits with it.
 if [ -f /mnt/axon-agent.yml ]; then
   ln -sf /mnt/axon-agent.yml /etc/axonops/axon-agent.yml
-  KAFKA_OPTS="${KAFKA_OPTS} -javaagent:${KAFKA_AGENT_JAR}=/etc/axonops/axon-agent.yml"
-else
-  KAFKA_OPTS="${KAFKA_OPTS} -javaagent:${KAFKA_AGENT_JAR}"
 fi
+KAFKA_OPTS="${KAFKA_OPTS} -javaagent:${KAFKA_AGENT_JAR}=/etc/axonops/axon-agent.yml"
 
 # CVE-2026-114938 mitigation: disable the Base64 intrinsics. Placed before any
 # user-supplied KAFKA_OPTS so a later -XX:+UseBASE64Intrinsics still wins.

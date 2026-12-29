@@ -260,7 +260,7 @@ kubectl logs -f <pod-name> -n "$KAFKA_NAMESPACE"
 
 ```bash
 # Check if agent is running
-kubectl exec <pod-name> -n "$KAFKA_NAMESPACE" -- ps aux | grep axon
+kubectl exec <pod-name> -n "$KAFKA_NAMESPACE" -- bash -c "grep -l axon-agent /proc/[0-9]*/comm"
 
 # Check agent configuration
 kubectl exec <pod-name> -n "$KAFKA_NAMESPACE" -- cat /etc/axonops/axon-agent.yml
@@ -292,6 +292,7 @@ Ficheiros clave:
 - [`Dockerfile`](Dockerfile): a definición do build da imaxe
 - [`files/axonops-wrapper.sh`](files/axonops-wrapper.sh): o envolveiro de arranque para a integración de AxonOps
   O envolveiro tamén engade `-XX:-UseBASE64Intrinsics` a `KAFKA_OPTS` para mitigar CVE-2026-114938. Vai en primeiro lugar, de modo que un `-XX:+UseBASE64Intrinsics` posterior no teu propio `KAFKA_OPTS` anúlao.
+- [`files/microdnf.sh`](files/microdnf.sh): executa `microdnf` durante a construción, tamén nas imaxes base de Strimzi 1.4.0+, que non o inclúen
 - [`files/axonops.repo.dev`](files/axonops.repo.dev): a configuración do repositorio YUM de AxonOps (dev)
 - [`files/axonops.repo.release`](files/axonops.repo.release): a configuración do repositorio YUM de AxonOps (release)
 
@@ -305,8 +306,8 @@ KRaft, conciencia de rack e o axente de AxonOps en cada contedor.
 
 | Compoñente | Versión | Notas |
 | --------- | ------- | ----- |
-| Strimzi | 1.2.0 (última) | O soporte de ConfigMap require 0.44+, e o modo KRaft é obrigatorio |
-| Kafka | 4.3.1 (última) | A versión 1.2.0 admite Kafka 4.2.0, 4.2.1, 4.3.0 e 4.3.1 |
+| Strimzi | 1.4.0 (última) | O soporte de ConfigMap require 0.44+, e o modo KRaft é obrigatorio |
+| Kafka | 4.3.2 (última) | As imaxes para a versión 1.4.0 constrúense con Kafka 4.3.0, 4.3.1 e 4.3.2. Kafka 4.4.0 aínda non se constrúe: o axente de Kafka de AxonOps 1.1.0 non o admite |
 | Kubernetes | 1.24+ | Calquera distribución conforme á CNCF |
 | Axente de AxonOps | Última | Instálase automaticamente dende o repositorio |
 
