@@ -72,7 +72,6 @@ What does need updating when a version is added or removed:
   `k8ssandra/README.md` and its French translation `k8ssandra/README.fr.md`. The
   `Docs Translations` workflow fails the PR if the English file changes without the
   translation.
-- The `## [Unreleased]` section of `CHANGELOG.md`.
 - The History table at the bottom of this file, when the API version changed.
 
 ### 4. Create Feature Branch and PR
