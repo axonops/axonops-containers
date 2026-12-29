@@ -176,7 +176,7 @@ translated.
 **Deliberately English-only:**
 - `DEVELOPMENT.md`, `RELEASE.md`, `PIPELINES.md` — contributor-facing, and they
   change often
-- `CHANGELOG.md`, `TAG_CHANGELOG.md`, `VERSIONS.md` — generated or append-only
+- `TAG_CHANGELOG.md`, `VERSIONS.md` — generated
 - `k8ssandra/README_K8SSANDRA_SETUP.md` — setup and contributor notes
 - component `tests/README.md` files
 
@@ -251,7 +251,7 @@ pre-commit install
 
 **What is excluded, and why:**
 
-- `CHANGELOG.md` and `TAG_CHANGELOG.md` — release history, not guidance.
+- `TAG_CHANGELOG.md` — release history, not guidance.
 - `VERSIONS.md` — generated, and it churns on every release. `llms.txt` links
   it so the current tags and digests are still one hop away.
 - `*.fr.md`, `*.es.md` and `*.gl.md` translations — the bundle would otherwise

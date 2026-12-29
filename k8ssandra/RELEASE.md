@@ -372,7 +372,7 @@ Use suffixes for pre-releases:
 Before publishing:
 
 - [ ] All tests passing on `main` branch
-- [ ] CHANGELOG updated (if applicable)
+- [ ] Upgrade warnings added to the release notes (if applicable)
 - [ ] Documentation updated
 - [ ] Git tag created and pushed
 - [ ] `container_version` doesn't exist in GHCR
