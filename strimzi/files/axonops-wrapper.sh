@@ -62,10 +62,17 @@ supervise_axon_agent() {
   local window
   window=$(date +%s)
   while true; do
-    echo "[axonops-supervise] starting axon-agent" | tee -a "$log" 2>/dev/null
-    /usr/share/axonops/axon-agent -o file $AGENT_ARGS 2>&1 | tee -a "$log" 2>/dev/null
-    local rc=${PIPESTATUS[0]}
-    echo "[axonops-supervise] axon-agent exited rc=${rc}, restarting" | tee -a "$log" 2>/dev/null
+    echo "[axonops-supervise] starting axon-agent" | tee -a "$log" 2>/dev/null || true
+    local rc
+    # An unwritable log or a failed agent must not trip the calling shell's
+    # errexit (also with pipefail enabled). Capture the agent's status before
+    # any other command replaces PIPESTATUS, whichever way the pipeline ends.
+    if /usr/share/axonops/axon-agent -o file $AGENT_ARGS 2>&1 | tee -a "$log" 2>/dev/null; then
+      rc=${PIPESTATUS[0]}
+    else
+      rc=${PIPESTATUS[0]}
+    fi
+    echo "[axonops-supervise] axon-agent exited rc=${rc}, restarting" | tee -a "$log" 2>/dev/null || true
     local now
     now=$(date +%s)
     if [ $((now - window)) -gt 60 ]; then
@@ -74,7 +81,7 @@ supervise_axon_agent() {
     fi
     fails=$((fails + 1))
     if [ "$fails" -gt 5 ]; then
-      echo "[axonops-supervise] >5 restarts in 60s, backing off 30s" | tee -a "$log" 2>/dev/null
+      echo "[axonops-supervise] >5 restarts in 60s, backing off 30s" | tee -a "$log" 2>/dev/null || true
       sleep 30
       fails=0
       window=$(date +%s)
