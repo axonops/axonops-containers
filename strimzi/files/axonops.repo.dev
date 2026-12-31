@@ -2,5 +2,6 @@
 name=axonops-yum-dev
 baseurl=https://europe-yum.pkg.dev/projects/axonops-public/axonops-yum-dev
 enabled=1
-repo_gpgcheck=0
+repo_gpgcheck=1
 gpgcheck=0
+gpgkey=https://europe-yum.pkg.dev/projects/axonops-public/axonops-yum-dev/repodata/repomd.xml.key

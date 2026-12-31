@@ -21,6 +21,13 @@ runs:
           exit 1
         fi
 
+    - name: Verify AxonOps repository signature check is on
+      shell: bash
+      run: |
+        docker exec ${{ inputs.container_name }} cat /etc/yum.repos.d/axonops-yum.repo | tee /tmp/axonops-yum.repo
+        grep -qx 'repo_gpgcheck=1' /tmp/axonops-yum.repo
+        grep -q '^gpgkey=https://' /tmp/axonops-yum.repo
+
     - name: Verify processes run as cassandra user (not root)
       shell: bash
       run: |

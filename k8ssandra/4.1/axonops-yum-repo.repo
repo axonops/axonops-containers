@@ -2,5 +2,6 @@
 name=axonops-yum
 baseurl=https://packages.axonops.com/yum/
 enabled=1
-repo_gpgcheck=0
+repo_gpgcheck=1
 gpgcheck=0
+gpgkey=https://packages.axonops.com/yum/repodata/repomd.xml.key

@@ -276,6 +276,12 @@ jobs:
           docker history axonops-strimzi:test
           docker inspect axonops-strimzi:test
 
+      - name: Verify AxonOps repository signature check is on
+        run: |
+          docker run --rm --entrypoint cat axonops-strimzi:test /etc/yum.repos.d/axonops-yum.repo | tee /tmp/axonops-yum.repo
+          grep -qx 'repo_gpgcheck=1' /tmp/axonops-yum.repo
+          grep -q '^gpgkey=https://' /tmp/axonops-yum.repo
+
       - name: Run Trivy container security scan
         continue-on-error: true
         uses: aquasecurity/trivy-action@0.35.0
